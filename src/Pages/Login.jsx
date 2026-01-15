@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {motion} from 'framer-motion'
 
 const Login = () => {
   const navigate = useNavigate();
@@ -19,7 +20,12 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <motion.div className="flex items-center justify-center min-h-screen bg-gray-100"
+    initial={{ opacity: 0, y: 100 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.3 }}
+    >
       <form 
         onSubmit={handleLogin}
         className="bg-white p-8 rounded-lg shadow-md w-full max-w-md"
@@ -59,7 +65,7 @@ const Login = () => {
           Don't have an account? <span className="text-blue-600 cursor-pointer">Sign up</span>
         </p>
       </form>
-    </div>
+    </motion.div>
   );
 };
 

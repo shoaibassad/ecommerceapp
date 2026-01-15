@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 const Card = ({product}) => {
   return (
   
-      <div className='flex flex-col p-4 bg-white text-black rounded-2xl text-white shadow-2xl  transform hover:-translate-y-1  transition duration-300'>
+      <motion.div className='flex flex-col p-4 bg-white text-black rounded-2xl shadow-2xl  transform hover:-translate-y-1  transition duration-300'>
         <img   className="w-full h-60 object-cover rounded-t-2xl transition-transform duration-300 hover:scale-105"
  src={product.image} alt={product.name} />
         <div className='p-4'>
@@ -13,7 +13,7 @@ const Card = ({product}) => {
         view details
         </Link>
         </div>
-      </div>
+      </motion.div>
     
   )
 }
